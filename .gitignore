@@ -1,0 +1,17 @@
+.DS_Store
+_build/
+.build/
+.swiftpm/
+*.xcuserstate
+*.xcuserdata/
+*.app/
+*.dSYM/
+*.zip
+.env*
+*.cube
+*.vlt
+*.S5L
+*.RW2
+*.heic
+CameraBacks/
+Library-v*.json

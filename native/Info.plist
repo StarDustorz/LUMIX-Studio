@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>LUMIX Studio</string>
+	<key>CFBundleExecutable</key>
+	<string>LumixStudio</string>
+	<key>CFBundleIconFile</key>
+	<string>StudioCamera.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.lumix.studio.preview</string>
+	<key>CFBundleName</key>
+	<string>LUMIX Studio</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.30.0</string>
+	<key>CFBundleVersion</key>
+	<string>42</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSCameraUsageDescription</key>
+	<string>检测 USB 联机相机，按需读取机型、固件版本和 LUT 目录。</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>浏览相机照片、检查 LUT，并按你的要求写入存储卡。</string>
+</dict>
+</plist>
