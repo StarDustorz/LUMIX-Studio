@@ -4,7 +4,19 @@ cd "$(dirname "$0")/.."
 work="$PWD/_build/native"
 mkdir -p "$work"
 stage=$(mktemp -d "$work/package.XXXXXX")
-trap 'rm -rf "$stage"' EXIT
+target="$work/LUMIX Studio.app"
+cleanup() {
+    # 仅在新包成功就位后清理旧包。中断或移动失败时优先还原。
+    if [[ -d "$stage/previous.app" && ! -e "$target" ]]; then
+        mv "$stage/previous.app" "$target" || {
+            echo "旧版本保留在 $stage/previous.app" >&2
+            return 1
+        }
+    fi
+    rm -rf "$stage"
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM HUP
 app="$stage/LUMIX Studio.app"
 mkdir -p "$app/Contents/"{MacOS,Resources}
 swiftc -j 4 -parse-as-library -module-name LumixStudio -target "$(uname -m)-apple-macos13.0" -module-cache-path "$work/modules" \
@@ -29,6 +41,6 @@ if [[ -f "$prior" ]]; then
     mkdir -p "$work/before-interaction"
     cp -n "$prior" "$work/before-interaction/alpine.jpg"
 fi
-if [[ -d "$work/LUMIX Studio.app" ]]; then mv "$work/LUMIX Studio.app" "$stage/previous.app"; fi
-mv "$app" "$work/LUMIX Studio.app"
-echo "$work/LUMIX Studio.app"
+if [[ -d "$target" ]]; then mv "$target" "$stage/previous.app"; fi
+mv "$app" "$target"
+echo "$target"

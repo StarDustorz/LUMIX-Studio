@@ -1,7 +1,6 @@
 import Foundation
 import CoreGraphics
 import ImageIO
-import ImageIO
 import zlib
 import SQLite3
 #if canImport(XCTest) && SWIFT_PACKAGE
